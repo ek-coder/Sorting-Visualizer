@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorting Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <h1>Sorting<span class="highlight">Visualizer</span></h1>
+    </div>
+    <div class="controls">
+      <div class="control-group">
+        <label for="algo-select">Algorithm</label>
+        <select id="algo-select">
+          <option value="bubble">Bubble Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="insertion">Insertion Sort</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="voice-select">Voice</label>
+        <select id="voice-select" style="max-width: 150px;">
+          <option value="">Default</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="speed-slider">Speed</label>
+        <input type="range" id="speed-slider" min="1" max="100" value="50">
+      </div>
+
+      <button id="generate-btn" class="btn secondary">Generate New Array</button>
+      <button id="start-btn" class="btn primary">Start Sorting</button>
+      <button id="stop-btn" class="btn primary" style="background-color: #e94560; margin-left: 0.5rem;" disabled>Stop
+        Sorting</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="visualizer-container" class="glass-panel">
+      <!-- Bars will be generated here -->
+    </div>
+
+    <div class="info-section">
+      <div id="info-panel" class="glass-panel">
+        <h2>Algorithm Info</h2>
+        <div class="info-content">
+          <p id="algo-info" style="margin-bottom: 1rem; color: var(--accent-color); font-weight: 600;">Bubble Sort:
+            Repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order.
+          </p>
+
+          <div class="legend" style="display: flex; gap: 1rem; margin-bottom: 1rem; font-size: 0.8rem;">
+            <div style="display: flex; align-items: center; gap: 4px;"><span
+                style="width: 12px; height: 12px; background: #e94560; display: inline-block;"></span> Compare</div>
+            <div style="display: flex; align-items: center; gap: 4px;"><span
+                style="width: 12px; height: 12px; background: #fca311; display: inline-block;"></span> Swap</div>
+            <div style="display: flex; align-items: center; gap: 4px;"><span
+                style="width: 12px; height: 12px; background: #2ec4b6; display: inline-block;"></span> Sorted</div>
+          </div>
+
+          <h3
+            style="font-size: 1rem; margin-top: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">
+            Current Step</h3>
+          <p id="step-description">Select an algorithm and click start.</p>
+        </div>
+      </div>
+
+      <div id="code-panel" class="glass-panel">
+        <h2>Code Trace</h2>
+        <pre><code id="code-display">
+// Code will appear here
+                </code></pre>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

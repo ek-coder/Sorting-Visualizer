@@ -1,0 +1,252 @@
+:root {
+  --bg-color: #1a1a2e;
+  --panel-bg: rgba(22, 33, 62, 0.7);
+  --primary-color: #e94560;
+  --secondary-color: #0f3460;
+  --text-color: #ffffff;
+  --accent-color: #4cc9f0;
+  --green-accent: #2ec4b6;
+  --yellow-accent: #fca311;
+  --font-main: 'Outfit', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-main);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Header & Controls */
+header {
+  background-color: var(--secondary-color);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo h1 {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.highlight {
+  color: var(--primary-color);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.control-group label {
+  font-size: 0.8rem;
+  color: #a0a0a0;
+}
+
+select {
+  padding: 0.5rem;
+  background-color: #2a2a40;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 4px;
+  font-family: inherit;
+  outline: none;
+}
+
+input[type="range"] {
+  cursor: pointer;
+  accent-color: var(--primary-color);
+}
+
+.btn {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.btn.primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn.primary:hover {
+  background-color: #ff2e4d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(233, 69, 96, 0.4);
+}
+
+.btn.secondary {
+  background-color: transparent;
+  border: 2px solid var(--accent-color);
+  color: var(--accent-color);
+}
+
+.btn.secondary:hover {
+  background-color: var(--accent-color);
+  color: #1a1a2e;
+}
+
+/* Main Layout */
+main {
+  flex: 1;
+  padding: 2rem;
+  display: grid;
+  grid-template-rows: 60% 1fr;
+  gap: 2rem;
+  height: calc(100vh - 80px);
+  /* Approx header height */
+}
+
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Visualizer Area */
+#visualizer-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  /* Space between bars */
+  /* NO overflow: hidden so labels show */
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 25px;
+  /* Space for labels */
+}
+
+.bar {
+  background: linear-gradient(to top, var(--accent-color), #3a86ff);
+  flex: 1;
+  /* Responsive width */
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  transition: height 0.2s ease, background-color 0.1s ease;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+/* Bar States */
+.bar.compare {
+  background: var(--primary-color) !important;
+  /* Red */
+}
+
+.bar.swap {
+  background: var(--yellow-accent) !important;
+  /* Yellow */
+}
+
+.bar.sorted {
+  background: var(--green-accent) !important;
+  /* Green */
+}
+
+/* Info Section */
+.info-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  height: 100%;
+  min-height: 0;
+  /* Important for scroll */
+}
+
+#info-panel,
+#code-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* For inner scroll */
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.5rem;
+}
+
+.info-content,
+.code-display {
+  flex: 1;
+  overflow-y: auto;
+}
+
+#step-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #e0e0e0;
+}
+
+/* Code Display */
+pre {
+  background-color: #111;
+  padding: 1rem;
+  border-radius: 6px;
+  color: #ccc;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+  overflow-x: auto;
+  height: 100%;
+}
+
+.active-line {
+  background-color: rgba(233, 69, 96, 0.3);
+  display: block;
+  width: 100%;
+  border-radius: 2px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  main {
+    grid-template-rows: 1fr auto;
+    height: auto;
+  }
+
+  #visualizer-container {
+    height: 300px;
+  }
+
+  .info-section {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    justify-content: center;
+  }
+}
